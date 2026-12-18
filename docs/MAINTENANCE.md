@@ -138,6 +138,5 @@ Le formulaire « Signaler une erreur » ouvre un ticket prérempli (modèle `.gi
 
 ## 8. Points connus à surveiller
 
-- Dans la version hors ligne actuelle (réf. 8401654), le texte de signalement produit par `sigBody()` indique encore « 15 novembre 2026 » alors que le reste du fichier indique le 18 novembre, et la date affichée (18 novembre) est antérieure à la dernière régénération (19 novembre).
 - La section « Limites » de l'onglet « Méthode et sources » renvoie à « l'onglet Flux », qui a été fondu dans l'onglet « Fact checking ».
 - Les données « Investissement localisé » viennent d'une extraction des PDF des comptes administratifs (seules les « principales opérations » y sont détaillées).
