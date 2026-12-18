@@ -109,8 +109,8 @@ wide('Arr. rentrées', [('pub', 'Élèves du public'), ('priv', 'Élèves du pri
 wide('Arr. recensements', [('ce', 'Enfants de 2 à 10 ans'), ('pc', 'Population')], P['ry'], note='INSEE, recensements de la population.')
 wide('Arr. investissements', [('ie', 'Investissements localisés dans les écoles (€ constants 2025)'), ('it', 'Total des investissements localisés (€ constants 2025)')], P['ilYears'],
      note='Ville de Paris, comptes administratifs, annexes « investissement localisé ». Paris Centre (1er-4e) est publié d\'un seul tenant depuis 2020.')
-wide('Arr. IPS', [('ipP', 'IPS des écoles publiques'), ('ipV', 'IPS des écoles privées sous contrat'), ('ipT', 'IPS de toutes les écoles')], [f'{y}-{y+1}' for y in P['ipY']],
-     note='DEPP. Moyenne des écoles pondérée par leurs élèves d\'élémentaire (calcul du collectif ; la DEPP publie 119,9 pour le public parisien en 2024-2025).')
+wide('Arr. IPS', [('ipP', 'IPS des écoles publiques'), ('ipV', 'IPS des écoles privées sous contrat'), ('ipT', 'IPS de toutes les écoles'), ('ipE', 'Écart-type de l\'IPS entre écoles publiques (Paris : moyenne des arrondissements)')], [f'{y}-{y+1}' for y in P['ipY']],
+     note='DEPP. Moyenne des écoles pondérée par leurs élèves d\'élémentaire (calcul du collectif ; la DEPP publie 119,9 pour le public parisien en 2024-2025). Écart-type : dispersion des IPS des écoles publiques de l\'arrondissement, chaque école comptant pour une ; entre toutes les écoles publiques de Paris : ' + ' ; '.join(f'{v:.1f}'.replace('.', ',') + f' en {y}-{y+1}' for y, v in zip(P['ipY'], P['ipEParis'])) + '.')
 sheet('Budget 1er degré', ['Année', 'Premier degré, fonctionnement (€)', 'Premier degré, investissement (€)', 'Ville et Département, fonctionnement (€)', 'Ville et Département, investissement (€)'],
       [[b['y'], b['eF'], b['eI'], b['tF'], b['tI']] for b in D['budget']], note='Ville de Paris, comptes administratifs, euros constants 2025 (déflatés par l\'indice des prix INSEE).')
 wb.save(out); print(out, len(wb.sheetnames), 'onglets')
