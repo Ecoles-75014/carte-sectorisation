@@ -4,6 +4,7 @@ Site de cartes et de statistiques sur les écoles publiques parisiennes, centré
 
 - **Site en ligne** : <https://ecoles-75014.github.io/carte-sectorisation/>
 - **Version hors ligne** (un seul fichier, sans connexion) : [`telechargement/carte-sectorisation-14e-statique.html`](telechargement/carte-sectorisation-14e-statique.html)
+- **Toutes les données en tableur Excel** : [`telechargement/donnees-carte-sectorisation-14e.xlsx`](telechargement/donnees-carte-sectorisation-14e.xlsx)
 - **Signaler une erreur** : onglet « Signaler une erreur » du site, ou [tickets GitHub](https://github.com/Ecoles-75014/carte-sectorisation/issues)
 
 Publié par le **Collectif écoles du 14ème en lutte**. Ce n'est pas un document officiel : les secteurs 2027 sont reconstitués à partir des cartes de la mairie et les effectifs par îlot sont des ordres de grandeur.
@@ -27,6 +28,8 @@ Le site tient en une seule page, organisée en onglets.
 ```
 index.html                                         le site complet (HTML, CSS, JavaScript et données)
 telechargement/carte-sectorisation-14e-statique.html   version hors ligne, régénérée à chaque mise à jour
+telechargement/donnees-carte-sectorisation-14e.xlsx    toutes les données en tableur (outils/export_excel.py)
+outils/export_excel.py                                 génère le tableur à partir d'index.html
 .github/ISSUE_TEMPLATE/signalement.yml             formulaire de ticket « Signaler une erreur »
 LICENSE, LICENCES.md                               licences du code, des données et des textes
 docs/MAINTENANCE.md                                guide de maintenance (structure du code, données, conventions, publication)

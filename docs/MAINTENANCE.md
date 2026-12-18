@@ -106,6 +106,10 @@ Les noms d'écoles sont écrits comme dans l'open data de la Ville, en majuscule
 4. Régénérer la version hors ligne (section 6) dans **un commit séparé** intitulé `Version statique réf. <sha court du commit précédent>`.
 5. Pousser sur `main` : GitHub Pages republie le site en une à deux minutes.
 
+## 5 bis. Régénérer le tableur Excel
+
+`telechargement/donnees-carte-sectorisation-14e.xlsx` rassemble toutes les données de `DATA`, un onglet par jeu de données. Il se régénère à chaque modification des données, avec `python3 outils/export_excel.py` (lit `index.html`, écrit le classeur ; nécessite `openpyxl`). Le lien figure dans l'encart de l'en-tête (`#hdrXlsx`) et en tête des sources de l'onglet « Méthode et sources ».
+
 ## 6. Régénérer la version hors ligne
 
 `telechargement/carte-sectorisation-14e-statique.html` est une copie de `index.html` qui fonctionne sans connexion. Elle se régénère **à chaque publication sur `main`**. Il n'existe pas de script dans le dépôt : la transformation se fait à partir d'`index.html`, avec les différences suivantes.
