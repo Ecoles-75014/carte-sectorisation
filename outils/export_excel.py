@@ -46,7 +46,7 @@ lines = [
     'Licence : données dérivées sous Open Database License (ODbL) ; sources publiques sous Licence Ouverte 2.0 (INSEE, IGN, DEPP, Ville de Paris, Apur). Le détail des sources et de la méthode est dans l\'onglet « Méthode et sources » du site.',
     'Les chiffres « mairie » sont ceux des présentations GT1 A et B (novembre 2026) ; les chiffres « estimés » sont une reconstitution indépendante, à prendre comme ordre de grandeur.',
     '', 'Onglets :',
-    'Écoles mat. / Écoles élém. : une ligne par école publique du 14e (capacités, effectifs, projections mairie, classes, IPS, captation du public : élèves de l\'école rapportés aux enfants de son secteur, par tranche de 10 %, plafonnée à 100 %).',
+    'Écoles mat. / Écoles élém. : une ligne par école publique du 14e (capacités, effectifs, projections mairie, classes, IPS, captation du public : élèves de l\'école rapportés aux enfants de son secteur, par tranche de 10 %, plafonnée à 100 %, et nombre estimé d\'enfants du secteur, arrondi à la dizaine).',
     'Îlots mat. / Îlots élém. : une ligne par îlot (pâté de maisons ou partie), avec son école actuelle, son école 2027 (projet mairie reconstitué) et les élèves estimés.',
     'Flux : élèves déplacés d\'une école à l\'autre, chiffre annoncé par la mairie et chiffre estimé.',
     'Calage : rapport entre enfants INSEE 2019 et effectifs 2026, par école.',
@@ -69,6 +69,10 @@ def capt(lv, n):
     if not r: return None
     k = max(1, min(10, math.ceil(round(100 * r['n'] / (r['e'] * D['capt']['f'][lv])) / 10)))
     return f'{(k-1)*10+1}-{k*10} %'
+def enf(lv, n):
+    # même calcul que capEnf du site : enfants du secteur actuel × correction des naissances, arrondi à la dizaine
+    r = D['capt']['sch'].get(f'{lv}|{n}')
+    return round(r['e'] * D['capt']['f'][lv] / 10) * 10 if r else None
 for lv, nm in (('mat', 'Écoles mat.'), ('elem', 'Écoles élém.')):
     rows = []
     for n, v in sorted(D[lv]['schools'].items()):
@@ -76,10 +80,10 @@ for lv, nm in (('mat', 'Écoles mat.'), ('elem', 'Écoles élém.')):
         iv = (r['v'] if r and (lv == 'elem' or r.get('p')) else [None] * len(IY))
         rows.append([n, NIV[lv], v.get('r26'), v.get('proj'), v.get('nv'), v.get('solde'), v.get('r27m'), v.get('clmax'), v.get('eqcl'), v.get('cap'),
                      H.get('c2025'), H.get('hmax'), H.get('hyear'), 'oui' if H.get('poly') else 'non', 'oui' if v.get('ferme') else 'non',
-                     (r['u'] if r and (lv == 'elem' or r.get('p')) else None), *iv, capt(lv, n),
+                     (r['u'] if r and (lv == 'elem' or r.get('p')) else None), *iv, capt(lv, n), enf(lv, n),
                      v['pt'][1] if v.get('pt') else None, v['pt'][0] if v.get('pt') else None])
     sheet(nm, ['École', 'Niveau', 'Effectif 2026 (mairie)', 'Projection mairie', 'Nouveau secteur (mairie)', 'Solde (mairie)', 'Effectif 2027 mairie', 'Classes max (mairie)', 'Classes équivalentes', 'Capacité (mairie)',
-               'Classes 2025 (DEPP)', 'Max classes 2009-2025 (DEPP)', 'Année du max', 'Polyvalente', 'Fermée par le projet', 'UAI', *[f'IPS {y}' for y in IY], 'Captation du public (tranche)', 'Latitude', 'Longitude'], rows)
+               'Classes 2025 (DEPP)', 'Max classes 2009-2025 (DEPP)', 'Année du max', 'Polyvalente', 'Fermée par le projet', 'UAI', *[f'IPS {y}' for y in IY], 'Captation du public (tranche)', 'Enfants du secteur estimés (arrondi à 10)', 'Latitude', 'Longitude'], rows)
 
 # Îlots
 for lv, nm in (('mat', 'Îlots mat.'), ('elem', 'Îlots élém.')):
