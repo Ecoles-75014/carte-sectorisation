@@ -46,7 +46,7 @@ lines = [
     'Licence : données dérivées sous Open Database License (ODbL) ; sources publiques sous Licence Ouverte 2.0 (INSEE, IGN, DEPP, Ville de Paris, Apur). Le détail des sources et de la méthode est dans l\'onglet « Méthode et sources » du site.',
     'Les chiffres « mairie » sont ceux des présentations GT1 A et B (novembre 2026) ; les chiffres « estimés » sont une reconstitution indépendante, à prendre comme ordre de grandeur.',
     '', 'Onglets :',
-    'Écoles mat. / Écoles élém. : une ligne par école publique du 14e (capacités, effectifs, projections mairie, classes, IPS, captation du public : élèves de l\'école rapportés aux enfants de son secteur, par tranche de 10 %, plafonnée à 100 %, et nombre estimé d\'enfants du secteur, arrondi à la dizaine).',
+    'Écoles mat. / Écoles élém. : une ligne par école publique du 14e (capacités, effectifs, projections mairie, classes, IPS, captation du public : élèves de l\'école rapportés aux enfants de son secteur, par tranche de 10 %, sans plafond, et nombre estimé d\'enfants du secteur, arrondi à la dizaine).',
     'Îlots mat. / Îlots élém. : une ligne par îlot (pâté de maisons ou partie), avec son école actuelle, son école 2027 (projet mairie reconstitué) et les élèves estimés.',
     'Flux : élèves déplacés d\'une école à l\'autre, chiffre annoncé par la mairie et chiffre estimé.',
     'Calage : rapport entre enfants INSEE 2019 et effectifs 2026, par école.',
@@ -64,10 +64,10 @@ ws.column_dimensions['A'].width = 160
 hist = D['extra']['hist']; ips = D['ips']; IY = [f'{y}-{y+1}' for y in ips['y']]
 import math
 def capt(lv, n):
-    # même calcul que capOf/capFmt du site : tranche de 10 %, plafonnée à 100 %
+    # même calcul que capOf/capFmt du site : tranche de 10 %, sans plafond
     r = D['capt']['sch'].get(f'{lv}|{n}')
     if not r: return None
-    k = max(1, min(10, math.ceil(round(100 * r['n'] / (r['e'] * D['capt']['f'][lv])) / 10)))
+    k = max(1, math.ceil(round(100 * r['n'] / (r['e'] * D['capt']['f'][lv])) / 10))
     return f'{(k-1)*10+1}-{k*10} %'
 def enf(lv, n):
     # même calcul que capEnf du site : enfants du secteur actuel × correction des naissances, arrondi à la dizaine
